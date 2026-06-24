@@ -1,0 +1,311 @@
+@font-face {
+    font-family: 'Koverwatch';
+    src: url('fonts/koverwatch.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+.reward-slider{
+    position:absolute;
+    top:580px;
+    left:50%;
+    transform:translateX(-50%);
+
+    display:flex;
+    align-items:center;
+    gap:18px;
+
+    z-index:5;
+}
+
+.reward-title{
+    font-family:'koverwatch';
+    font-size:28px;
+
+    color:#00f0ff;
+    position:relative;
+    top:15px;
+
+    text-shadow:0 0 12px rgba(0,240,255,.35);
+}
+
+/* 보여지는 영역 */
+.reward-window{
+    width:670px;
+    overflow:hidden;
+}
+
+/* 슬라이드 트랙 */
+.reward-track{
+    display:flex;
+    transition:transform .5s ease;
+}
+
+/* 5개씩 한 페이지 */
+.reward-page{
+    width:670px;
+    display:flex;
+    gap:12px;
+    flex-shrink:0;
+}
+
+/* 보상 이미지 */
+.reward-page img{
+    width:122px;
+    height:122px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+/* 좌우 버튼 */
+.arrow{
+    width:44px;
+    height:122px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:45px;
+
+    border-radius:4px;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.arrow.disabled{
+    background:rgba(73,0,73,.18);
+
+    border:2px solid rgba(255,255,255,.18);
+
+    color:rgba(255,255,255,.35);
+
+    cursor:default;
+}
+
+.arrow:not(.disabled){
+    background:#ffffff;
+    color:#111;
+    border:none;
+}
+
+/* 지도 열기 버튼 */
+.map-btn{
+    position:absolute;
+    top:810px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:220px;
+    height:48px;
+
+    border:none;
+
+    background:#ff6a21;
+    color:white;
+
+    font-family: 'Koverwatch';
+    font-size:24px;
+
+    cursor:pointer;
+
+    transition:transform .25s ease,
+               background .25s ease;
+}
+
+.map-btn:hover{
+    transform:translateX(-50%) scale(1.08);
+    background:#ff7b34;
+}
+
+.event-title{
+    font-family: 'Koverwatch', sans-serif;
+    font-size:110px;
+
+    color: #ffffff;
+    text-decoration: none;
+
+    text-shadow:
+        0px 2px 6px rgba(0,0,0,0.45);
+
+    display: block;
+    margin-bottom: 12px;
+}
+
+.center-text{
+    position: absolute;
+    top: 360px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: white;
+}
+
+.event-desc{
+    font-family: 'Koverwatch';
+    font-size: 22px;
+    line-height: 1;
+    color: #ffffff;
+}
+
+.map-modal{
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 1917px;
+    height: 997px;
+
+    background: #000;
+
+    display: none;
+
+    z-index: 999;
+}
+
+.map-modal.active{
+    display: block;
+}
+
+.map-img{
+    width: 1917px;
+    height: 997px;
+    object-fit: cover;
+    display: block;
+}
+
+.close-map{
+    position: absolute;
+    top: 28px;
+    right: 36px;
+
+    width: 44px;
+    height: 44px;
+
+    border: none;
+    background: rgba(0,0,0,.45);
+    color: white;
+
+    font-size: 34px;
+    cursor: pointer;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    background:#000;
+}
+
+/* 상단 네비게이션 */
+.top-nav{
+    width:100%;
+    height:70px;
+
+    background:#f4f5f7;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 0 0 38px;
+
+    position:relative;
+    z-index:100;
+}
+
+.nav-left,
+.nav-right{
+    display:flex;
+    align-items:center;
+}
+
+.blizzard-logo{
+    width:88px;
+    margin-right:48px;
+}
+
+.ow-logo{
+    width:34px;
+    margin-right:14px;
+}
+
+.main-menu{
+    display:flex;
+    align-items:center;
+    gap:48px;
+}
+
+.main-menu a,
+.nav-right a{
+    font-family:'Koverwatch', sans-serif;
+    font-size:22px;
+    color:#111;
+    text-decoration:none;
+
+    position:relative;
+    display:inline-block;
+}
+
+.main-menu a::after,
+.nav-right a::after{
+    content:"";
+
+    position:absolute;
+    left:0;
+    bottom:-8px;
+
+    width:100%;
+    height:2px;
+
+    background:#f06423;
+
+    transform:scaleX(0);
+    transform-origin:left;
+
+    transition:transform .35s ease;
+}
+
+.main-menu a:hover::after,
+.nav-right a:hover::after{
+    transform:scaleX(1);
+    transform-origin:left;
+}
+
+.nav-play-btn{
+    width:125px;
+    height:56px;
+
+    margin-left:24px;
+
+    border:none;
+    background:#f06423;
+    color:#fff;
+
+    font-family:'Koverwatch', sans-serif;
+    font-size:15px;
+
+    cursor:pointer;
+}
+
+.event-page{
+    width:1920px;
+    height:1010px;
+    position:relative;
+    overflow:hidden;
+}
+
+.event-bg{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}

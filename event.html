@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="event.css">
+</head>
+
+<body>
+  <header class="top-nav">
+  <div class="nav-left">
+    <a href="index.html">
+      <img src="img/blizzard logo.png" class="blizzard-logo" alt="Blizzard">
+    </a>
+
+    <img src="img/Overwatch logo.png" class="ow-logo" alt="Overwatch">
+
+    <nav class="main-menu">
+      <a href="#">게임 정보</a>
+      <a href="#">영웅</a>
+      <a href="#">시즌</a>
+      <a href="#">패치노트</a>
+      <a href="#">샵</a>
+      <a href="event.html">이벤트</a>
+    </nav>
+  </div>
+
+  <div class="nav-right">
+    <a href="#">계정</a>
+    <button class="nav-play-btn">지금 플레이하기</button>
+  </div>
+</header>
+
+
+    <section class="event-page">
+
+  <img src="img/event-bg-1.png" class="event-bg" alt="혼의 습격 배경">
+
+  <div class="event-tabs">
+    <button class="tab active" onclick="showEvent('raid')">혼의 습격</button>
+    <button class="tab" onclick="showEvent('dig')">발굴 임무</button>
+  </div>
+
+  <div id="raid" class="event-content active">
+
+    <div class="center-text">
+      <a class="event-title">혼의 습격</a>
+
+        <p class="event-desc">
+        이벤트 도전 과제를 완료하고 네온 교차로와 요괴 은신처,
+        하시모토 본부를 탐험하세요.<br>
+        매주 스토리를 진행하고 보상을 잠금 해제할 수 있습니다.
+        </p>
+
+        <a class="reward-title">이번 주의 보상</a>
+        </div>
+
+    <div class="reward-slider">
+
+    <button class="arrow arrow-left disabled" onclick="prevReward()">‹</button>
+
+    <div class="reward-window">
+
+        <div class="reward-track">
+
+            <!-- 페이지 1 -->
+            <div class="reward-page">
+                <img src="img/reward01.png">
+                <img src="img/reward02.png">
+                <img src="img/reward03.png">
+                <img src="img/reward04.png">
+                <img src="img/reward05.png">
+            </div>
+
+            <!-- 페이지 2 -->
+            <div class="reward-page">
+                <img src="img/reward06.png">
+                <img src="img/reward07.png">
+                <img src="img/reward08.png">
+                <img src="img/reward09.png">
+                <img src="img/reward10.png">
+            </div>
+
+        </div>
+
+    </div>
+
+    <button class="arrow arrow-right disabled" onclick="nextReward()">›</button>
+
+    </div>
+
+  <div id="dig" class="event-content">
+    발굴 임무 내용
+  </div>
+
+</section>
+
+<button class="map-btn" onclick="openMap()">지도 열기</button>
+
+<div class="map-modal" id="mapModal">
+  <img src="img/event-map.png" class="map-img" alt="이벤트 지도">
+  <button class="close-map" onclick="closeMap()">×</button>
+</div>
+
+<script>
+let rewardPage = 0;
+
+const track = document.querySelector('.reward-track');
+const leftBtn = document.querySelector('.arrow-left');
+const rightBtn = document.querySelector('.arrow-right');
+
+function updateReward(){
+    track.style.transform = `translateX(-${rewardPage * 670}px)`;
+    updateButtons();
+}
+
+function updateButtons(){
+    if(rewardPage === 0){
+        leftBtn.classList.add('disabled');
+        rightBtn.classList.remove('disabled');
+    }else{
+        leftBtn.classList.remove('disabled');
+        rightBtn.classList.add('disabled');
+    }
+}
+
+function nextReward(){
+    if(rewardPage < 1){
+        rewardPage++;
+    }
+    updateReward();
+}
+
+function prevReward(){
+    if(rewardPage > 0){
+        rewardPage--;
+    }
+    updateReward();
+}
+
+function openMap(){
+    document.getElementById('mapModal').classList.add('active');
+}
+
+function closeMap(){
+    document.getElementById('mapModal').classList.remove('active');
+}
+
+updateButtons();
+
+</script>
+</body>
+</html>
